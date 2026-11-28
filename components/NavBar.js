@@ -51,6 +51,14 @@ export default function NavBar() {
             className={pathname === "/" ? "active" : ""}
             style={LinkStyle}
           >
+            Home
+          </Link>
+
+          <Link
+            href="/dashboard"
+            className={pathname === "/dashboard" ? "active" : ""}
+            style={LinkStyle}
+          >
             Dashboard
           </Link>
 

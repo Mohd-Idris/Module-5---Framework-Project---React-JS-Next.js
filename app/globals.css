@@ -17,6 +17,16 @@
   --light-green-bgcolor: #f0fdf9;
   --light-gold-bgcolor: #fffbeb;
 
+  --expense-card-bgcolor: #fef2f2;
+  --expense-card-text-color: #dc2626;
+  --balance-card-bgcolor: #facc15;
+  --balance-card-text-color: #856404;
+  --balance-card-border-color: #B78900;
+
+  --transaction-heading-color: #374151;
+  --transaction-table-heading-color: #6b7280;
+
+
   /* --primary-color: #4caf50; 
   --secondary-color: #f44336;
   --background-color: #f5f5f5;
@@ -229,3 +239,196 @@ header {
   border-left: 4px solid var(--primary-color);
   background-color: var(--light-green-bgcolor);
 } */
+
+/* Dashboard Page Styles */
+.dashboard-container {
+  max-width: 1200px;
+  padding: 2rem;
+  margin: 0 auto;
+}
+
+.dash-heading {
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.dash-card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.dash-card-item {
+  padding: 1.5rem;
+  background-color: var(--light-green-bgcolor);
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.dash-card-heading {
+  color: var(--primary-color);
+  margin: "0 0 0.5rem 0";
+  font-size: 1rem;
+}
+
+.dash-card-heading i {
+  margin-right: 0.2rem;
+  font-size: 1rem;
+}
+
+.dash-card-heading.card-heading-1 i {
+  color: var(--primary-color);
+}
+
+.dash-card-heading.card-heading-2 i {
+  color: var(--expense-card-text-color);
+}
+
+.dash-card-heading.card-heading-3 i {
+  color: var(--balance-card-text-color);
+}
+
+
+.dash-card-text {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  /* margin: 0; */
+}
+
+.dash-card-container .dash-card-2 {
+  background-color: var(--expense-card-bgcolor);
+  border-color: var(--expense-card-text-color);
+}
+
+.dash-card-container .card-heading-2,
+.dash-card-container .card-text-2 {
+  color: var(--expense-card-text-color);
+}
+
+.dash-card-container .dash-card-3 {
+  background-color: var(--light-gold-bgcolor);
+  border-color: var(--balance-card-border-color);
+}
+
+.dash-card-container .card-heading-3,
+.dash-card-container .card-text-3 {
+  color: var(--balance-card-text-color);
+}
+
+.dash-button-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.dash-btn {
+  background-color: var(--primary-color);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+}
+
+.dash-btn.new-transaction-btn {
+  color: var(--background-color);
+}
+
+.dash-btn.manage-transaction-btn {
+  background-color: var(--light-gold-bgcolor);
+  color: var(--balance-card-text-color);
+  border: 2px solid var(--balance-card-border-color);
+}
+
+.dash-btn i {
+  margin-right: 0.2rem;
+}
+
+.dash-btn:hover {
+  transform: scale(1.03);
+  cursor: pointer;
+}
+
+.dash-btn.dash-btn.new-transaction-btn:hover {
+  background-color: var(--light-green-bgcolor);
+  color: var(--primary-color);
+  border: 2px solid var(--sub-text-color);
+  box-shadow: 2px 2px 2px 2px var(--text-color);
+}
+
+.dash-btn.dash-btn.manage-transaction-btn:hover {
+  background-color: var(--balance-card-text-color);
+  color: var(--background-color);
+  border: 2px solid var(--sub-text-color);
+  box-shadow: 2px 2px 2px 2px var(--text-color);
+}
+
+.dash-transaction-heading {
+  color: var(--transaction-heading-color);
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.dash-transaction-heading i {
+  margin-right: 0.2rem;
+}
+
+.dash-transaction-content {
+  overflow-x: auto;
+}
+
+.dash-transaction-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dash-transaction-content table thead tr {
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.dash-transaction-content table thead tr th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  color: var(--transaction-table-heading-color);
+}
+
+.dash-transaction-content table tbody tr {
+  border-bottom: 1px solid var(--background-color);
+}
+
+.dash-transaction-content table tbody tr td {
+  padding: 0.75rem 1rem;
+}
+
+.dash-transaction-content table tbody tr .income-table {
+  /* if it is income */
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* if it is expense */
+.dash-transaction-content table tbody tr .expense-table {
+  font-weight: 600;
+  color: var(--expense-card-text-color);
+}
+
+.dash-transaction-content table tbody tr td:last-child {
+  color: var(--transaction-table-heading-color);
+}
+
+.dash-transaction-link-container {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.dash-transaction-link {
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.dash-transaction-link i {
+  /* margin-right: 0.2rem; */
+}

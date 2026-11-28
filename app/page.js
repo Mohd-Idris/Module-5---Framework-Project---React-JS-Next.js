@@ -10,7 +10,7 @@ export default function Home() {
           ). Simple, Secure, and completely private.
         </p>
         <div className="home-buttons-container">
-          <a href="/transaction" className="primary-button">
+          <a href="/transactions" className="primary-button">
             Get started
           </a>
           <a href="/faq" className="secondary-button">
