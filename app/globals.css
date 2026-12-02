@@ -403,14 +403,16 @@ header {
   padding: 0.75rem 1rem;
 }
 
-.dash-transaction-content table tbody tr .income-table {
+.dash-transaction-content table tbody tr .income-table,
+.income-table {
   /* if it is income */
   font-weight: 600;
   color: var(--primary-color);
 }
 
 /* if it is expense */
-.dash-transaction-content table tbody tr .expense-table {
+.dash-transaction-content table tbody tr .expense-table,
+.expense-table {
   font-weight: 600;
   color: var(--expense-card-text-color);
 }
@@ -431,6 +433,175 @@ header {
 
 .dash-transaction-link i {
   /* margin-right: 0.2rem; */
+}
+
+/* Transactions Page Styles */
+.transaction-container {
+  max-width: 1200px;
+  padding: 2rem;
+  margin: 0 auto;
+}
+
+.transaction-heading {
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+}
+
+.transaction-content-container {
+  background-color: #f9fafb;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+.transaction-sub-heading,
+.transaction-list-heading {
+  color: var(--transaction-heading-color);
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+}
+
+.transaction-sub-heading i {
+  color: var(--primary-color);
+}
+
+.transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.transaction-form-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  /* align-items: end; */
+}
+
+.transaction-form-container .lbl-description,
+.transaction-form-container .lbl-amount,
+.transaction-form-container .lbl-type,
+.transaction-form-container .lbl-category,
+.transaction-form-container .lbl-date {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  color: var(--transaction-heading-color);
+}
+
+.transaction-form-container .input-description,
+.transaction-form-container .input-amount,
+.transaction-form-container .input-type,
+.transaction-form-container .input-category,
+.transaction-form-container .input-date {
+  width: 100%;
+  padding: 0.625rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 1rem;
+  text-align: center;
+  /*added recently*/
+}
+
+.form-btn {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  padding: 0.625rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.form-btn:hover {
+  background: linear-gradient(to right, var(--primary-color), var(--accent-color), var(--accent-color));
+  color: rgba(0, 0, 0, 0.7);
+  transform: scale(1.05);
+}
+
+.form-btn i {
+  color: var(--background-color);
+  margin-right: 0.5rem;
+}
+
+.transaction-list-container .transaction-list-heading i {
+  margin-right: 0.25rem;
+  color: var(--balance-card-border-color);
+}
+
+.transaction-list-container .transaction-list-text {
+  color: var(--transaction-table-heading-color);
+  text-align: center;
+  padding: 2rem;
+}
+
+.transaction-list-table-container {
+  overflow-x: auto;
+}
+
+.transaction-list-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transaction-list-table-container table thead tr {
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.transaction-list-table-container table thead tr th {
+  padding: 0.75rem 1rem;
+  color: var(--transaction-table-heading-color);
+  text-align: left;
+}
+
+.transaction-list-table-container table thead tr .action-buttons {
+  text-align: center;
+}
+
+.transaction-list-table-container table tbody tr {
+  border-bottom: 1px solid #f3f5f6;
+}
+
+.transaction-list-table-container table tbody tr td {
+  padding: 0.75rem 1rem;
+}
+
+.transaction-list-table-container table tbody tr td:nth-child(2) {
+  font-weight: 600;
+}
+
+.transaction-list-table-container table tbody tr td:nth-child(4) {
+  color: var(--transaction-table-heading-color);
+}
+
+.transaction-list-table-container table tbody tr td:nth-child(5) {
+  text-align: center;
+}
+
+
+.transaction-list-edit-btn {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  padding: 0.375rem 0.75rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  margin-right: 0.5rem;
+  display: inline-block;
+}
+
+.transaction-list-delete-btn {
+  background-color: #fee2e2;
+  color: var(--expense-card-text-color);
+  padding: 0.375rem 0.75rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
 }
 
 /* Not Found Page Styles */

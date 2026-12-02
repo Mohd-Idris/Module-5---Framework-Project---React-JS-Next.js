@@ -14,7 +14,7 @@ const transactionData = [
   {
     id: 2,
     description: "Groceries",
-    amount: -85.5,
+    amount: 85.5,
     type: "Expense",
     date: "2026-11-24",
   },
@@ -22,7 +22,7 @@ const transactionData = [
   {
     id: 3,
     description: "Electricity Bill",
-    amount: -120,
+    amount: 120,
     type: "Expense",
     date: "2026-11-23",
   },
@@ -38,7 +38,7 @@ const transactionData = [
   {
     id: 5,
     description: "Transport",
-    amount: -35,
+    amount: 35,
     type: "Expense",
     date: "2026-11-21",
   },
