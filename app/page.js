@@ -1,3 +1,6 @@
+import Image from "next/image";
+import heroImage from "../public/budget-illustration.png";
+
 export default function Home() {
   return (
     <section className="home">
@@ -19,11 +22,19 @@ export default function Home() {
         </div>
       </div>
       <div className="home-image-container">
-        <img
+        <Image
+          className="home-img"
+          src={heroImage}
+          alt="Budget Tracker Illustration - website hero image"
+          // width={500}
+          // height={500}
+          priority
+        />
+        {/* <img
           className="home-img"
           src="/budget-illustration.png"
           alt="Budget Tracker Illustration"
-        />
+        /> */}
       </div>
     </section>
   );

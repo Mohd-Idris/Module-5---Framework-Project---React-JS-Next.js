@@ -3,7 +3,7 @@ import NavBar from "../components/NavBar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Budget Tracker - Next.js App",
+  title: "Budget Tracker App - Home Page",
   description: "Track your expenses and manage your budget effectively.",
 };
 

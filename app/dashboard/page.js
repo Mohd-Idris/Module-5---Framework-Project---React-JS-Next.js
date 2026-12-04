@@ -1,48 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { transactionsData } from "@/app/data/transactionData";
 
-const transactionData = [
-  {
-    id: 1,
-    description: "Salary",
-    amount: 3000,
-    type: "Income",
-    date: "2026-11-25",
-  },
-
-  {
-    id: 2,
-    description: "Groceries",
-    amount: 85.5,
-    type: "Expense",
-    date: "2026-11-24",
-  },
-
-  {
-    id: 3,
-    description: "Electricity Bill",
-    amount: 120,
-    type: "Expense",
-    date: "2026-11-23",
-  },
-
-  {
-    id: 4,
-    description: "Freelance Work",
-    amount: 400,
-    type: "Income",
-    date: "2026-11-22",
-  },
-
-  {
-    id: 5,
-    description: "Transport",
-    amount: 35,
-    type: "Expense",
-    date: "2026-11-21",
-  },
-];
+// Transactions Data
+const transactionData = transactionsData;
 
 export default function DashboardPage() {
   const totalIncome = transactionData

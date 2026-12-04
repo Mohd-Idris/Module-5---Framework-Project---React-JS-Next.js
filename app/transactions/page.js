@@ -2,78 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { categoriesData, transactionsData } from "@/app/data/transactionData";
 
 // Transactions Data
-const transactionsData = [
-  {
-    id: 1,
-    description: "Salary",
-    amount: 3000,
-    type: "Income",
-    category: "Salary",
-    date: "2026-11-25",
-  },
-  {
-    id: 2,
-    description: "Groceries",
-    amount: 85.5,
-    type: "Expense",
-    category: "Food & Groceries",
-    date: "2026-11-24",
-  },
-  {
-    id: 3,
-    description: "Electricity Bill",
-    amount: 120,
-    type: "Expense",
-    category: "Utilities",
-    date: "2026-11-23",
-  },
-  {
-    id: 4,
-    description: "Freelance Work",
-    amount: 400,
-    type: "Income",
-    category: "Others",
-    date: "2026-11-22",
-  },
-  {
-    id: 5,
-    description: "Bus Ticket",
-    amount: 35,
-    type: "Expense",
-    category: "Transport",
-    date: "2026-11-21",
-  },
-];
-
+const transactionsList = transactionsData;
 // Categories Data
-const categoriesData = [
-  {
-    id: 1,
-    name: "Food & Groceries",
-  },
-  {
-    id: 2,
-    name: "Transport",
-  },
-  {
-    id: 3,
-    name: "Entertainment",
-  },
-  {
-    id: 4,
-    name: "Utilities",
-  },
-  {
-    id: 5,
-    name: "Salary",
-  },
-  {
-    id: 6,
-    name: "Others",
-  },
-];
+const categoriesList = categoriesData;
 
 // Form Inputs Data
 const formInputData = {
@@ -81,11 +15,11 @@ const formInputData = {
   amount: "",
   type: "",
   category: "",
-  date: new Date().toISOString().split("T")[0],
+  date: new Date().toISOString().split("T")[0], // Set the default date to today's date in DD-MM-YYYY format
 };
 
 export default function TransactionPage() {
-  const [transactions, setTransactions] = useState(transactionsData);
+  const [transactions, setTransactions] = useState(transactionsList);
   const [formData, setFormData] = useState(formInputData);
 
   // Handle Change Function
@@ -108,13 +42,26 @@ export default function TransactionPage() {
       category: formData.category,
       date: formData.date,
     };
+    // Add the new transaction to the transactions array
     setTransactions([newTransaction, ...transactions]);
+    // Add a success message to the user
+    alert(`Transaction "${newTransaction.description}" added successfully!`);
     // Reset Form
     setFormData(formInputData);
   };
 
   // Handle Delete Functionlity
   const handleDelete = (id) => {
+    // show a confirmation dialog before deleting the transaction
+    if (
+      // Check if the user confirms the deletion
+      !confirm(
+        `Are you sure you want to delete ${transactions.find((t) => t.id === id)?.description} transaction?`,
+      )
+    ) {
+      return;
+    }
+    // Filter out the transaction with the matching ID from the transactions array
     setTransactions(
       transactions.filter((transaction) => transaction.id !== id),
     );
@@ -136,7 +83,9 @@ export default function TransactionPage() {
             {/* Description Input */}
             <div className="transaction-form-container">
               <div className="transaction-form-container">
-                <label className="lbl-description">Description</label>
+                <label htmlFor="description" className="lbl-description">
+                  Description
+                </label>
                 <input
                   className="input-description"
                   type="text"
@@ -150,7 +99,9 @@ export default function TransactionPage() {
 
               {/* Amount Input */}
               <div className="transaction-form-container">
-                <label className="lbl-amount">Amount</label>
+                <label htmlFor="amount" className="lbl-amount">
+                  Amount
+                </label>
                 <input
                   className="input-amount"
                   type="number"
@@ -164,7 +115,9 @@ export default function TransactionPage() {
 
               {/* Type Input */}
               <div className="transaction-form-container">
-                <label className="lbl-type">Type</label>
+                <label htmlFor="type" className="lbl-type">
+                  Type
+                </label>
                 <select
                   className="input-type"
                   name="type"
@@ -186,7 +139,9 @@ export default function TransactionPage() {
 
               {/* Category Input */}
               <div className="transaction-form-container">
-                <label className="lbl-category">Category</label>
+                <label htmlFor="category" className="lbl-category">
+                  Category
+                </label>
                 <select
                   className="input-category"
                   name="category"
@@ -197,7 +152,7 @@ export default function TransactionPage() {
                   <option className="input-category-option" value="">
                     -- Select a category --
                   </option>
-                  {categoriesData.map((category) => (
+                  {categoriesList.map((category) => (
                     <option
                       className="input-category-option"
                       key={category.id}
@@ -211,7 +166,9 @@ export default function TransactionPage() {
 
               {/* Date Input */}
               <div className="transaction-form-container">
-                <label className="lbl-date">Date</label>
+                <label htmlFor="date" className="lbl-date">
+                  Date
+                </label>
                 <input
                   className="input-date"
                   type="date"

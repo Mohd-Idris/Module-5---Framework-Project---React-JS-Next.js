@@ -1,0 +1,85 @@
+export const transactionsData = [
+  {
+    id: 1,
+    description: "Salary",
+    amount: 3000,
+    type: "Income",
+    category: "Salary",
+    date: "2026-11-25",
+  },
+  {
+    id: 2,
+    description: "Groceries",
+    amount: 85.5,
+    type: "Expense",
+    category: "Food & Groceries",
+    date: "2026-11-24",
+  },
+  {
+    id: 3,
+    description: "Electricity Bill",
+    amount: 120,
+    type: "Expense",
+    category: "Utilities",
+    date: "2026-11-23",
+  },
+  {
+    id: 4,
+    description: "Freelance Work",
+    amount: 400,
+    type: "Income",
+    category: "Others",
+    date: "2026-11-22",
+  },
+  {
+    id: 5,
+    description: "Bus Ticket",
+    amount: 2.5,
+    type: "Expense",
+    category: "Transport",
+    date: "2026-11-21",
+  },
+  {
+    id: 6,
+    description: "Buy a Video Game",
+    amount: 90,
+    type: "Expense",
+    category: "Entertainment",
+    date: "2026-11-30",
+  },
+  {
+    id: 7,
+    description: "Sell a Book",
+    amount: 30,
+    type: "Income",
+    category: "Others",
+    date: "2026-12-01",
+  },
+];
+
+export const categoriesData = [
+  {
+    id: 1,
+    name: "Food & Groceries",
+  },
+  {
+    id: 2,
+    name: "Transport",
+  },
+  {
+    id: 3,
+    name: "Entertainment",
+  },
+  {
+    id: 4,
+    name: "Utilities",
+  },
+  {
+    id: 5,
+    name: "Salary",
+  },
+  {
+    id: 6,
+    name: "Others",
+  },
+];
