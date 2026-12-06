@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import NotFound from "@/app/not-found";
+import { validateTransactionForm } from "@/app/utils/validate";
 /* 
    - Use the useParams hook to get the transaction ID from the URL
    - Use the useRouter hook to navigate to another page programmatically
@@ -35,8 +36,9 @@ export default function EditTransactionPage() {
 
   // Use useState to manage the form data state
   const [formData, setFormData] = useState(formInputData);
+  // State to store validation error messages
+  const [errors, setErrors] = useState({});
 
-  // const [transactionFound, setTransactionFound] = useState(true);
   useEffect(() => {
     // Find the transaction with the matching ID from the transactionsData array
     const transaction = transactionsData.find((t) => t.id === transactionId);
@@ -65,8 +67,29 @@ export default function EditTransactionPage() {
   // Handle Submit Function
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Run Validation function on the current form data
+    const validateValues = validateTransactionForm(formData);
+    // Save the validation errors
+    setErrors(validateValues.errors);
+
+    // Check if the form is invalid
+    if (!validateValues.isValid) {
+      // Log the error messages
+      // console.log("Form invalid");
+      // Extract all error messages and join them with new lines
+      const errorMessages = Object.values(validateValues.errors).join("\n");
+      // Then Show the error(s) for the user to fix
+      // Stop the form submission if there are errors
+      return;
+    }
+    // Create an object including formatted title case
+    const finalFormData = {
+      ...formData,
+      description: validateValues.formattedDescription,
+    };
     // Log the updated transaction data to the console for debugging purposes
-    console.log("Updated Transaction:", formData);
+    console.log("Updated Transaction:", finalFormData);
     // display a message to the user that the transaction has been updated successfully
     alert("✅ Transaction updated successfully!");
     // Navigate back to the transactions page after saving the changes
@@ -95,14 +118,17 @@ export default function EditTransactionPage() {
               Description
             </label>
             <input
-              className="input-description"
+              className={`input-description ${errors.description ? "input-error" : ""}`}
               type="text"
               id="description"
               name="description"
               value={formData.description}
               onChange={handleChange}
-              required
+              // required
             />
+            {errors.description && (
+              <p className="error-message">{errors.description}</p>
+            )}
           </div>
 
           {/* Amount Field */}
@@ -111,14 +137,15 @@ export default function EditTransactionPage() {
               Amount
             </label>
             <input
-              className="amount-input"
+              className={`amount-input ${errors.amount ? "input-error" : ""}`}
               type="number"
               id="amount"
               name="amount"
               value={formData.amount}
               onChange={handleChange}
-              required
+              // required
             />
+            {errors.amount && <p className="error-message">{errors.amount}</p>}
           </div>
 
           {/* Type Field */}
@@ -127,17 +154,18 @@ export default function EditTransactionPage() {
               Type
             </label>
             <select
-              className="type-input"
+              className={`type-input ${errors.type ? "input-error" : ""}`}
               id="type"
               name="type"
               value={formData.type}
               onChange={handleChange}
-              required
+              // required
             >
               <option value="">–– Select Type ––</option>
               <option value="Income">Income</option>
               <option value="Expense">Expense</option>
             </select>
+            {errors.type && <p className="error-message">{errors.type}</p>}
           </div>
 
           {/* Category Field */}
@@ -146,12 +174,12 @@ export default function EditTransactionPage() {
               Category
             </label>
             <select
-              className="category-input"
+              className={`category-input ${errors.category ? "input-error" : ""}`}
               id="category"
               name="category"
               value={formData.category}
               onChange={handleChange}
-              required
+              // required
             >
               <option value="">–– Select Category ––</option>
               {categoriesData.map((category) => (
@@ -160,6 +188,9 @@ export default function EditTransactionPage() {
                 </option>
               ))}
             </select>
+            {errors.category && (
+              <p className="error-message">{errors.category}</p>
+            )}
           </div>
 
           {/* Date Field */}
@@ -168,14 +199,15 @@ export default function EditTransactionPage() {
               Date
             </label>
             <input
-              className="date-input"
+              className={`date-input ${errors.date ? "input-error" : ""}`}
               type="date"
               id="date"
               name="date"
               value={formData.date}
               onChange={handleChange}
-              required
+              // required
             />
+            {errors.date && <p className="error-message">{errors.date}</p>}
           </div>
 
           <div className="button-container">

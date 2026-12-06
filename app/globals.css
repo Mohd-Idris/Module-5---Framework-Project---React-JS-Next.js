@@ -295,7 +295,6 @@ header {
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--primary-color);
-  /* margin: 0; */
 }
 
 .dash-card-container .dash-card-2 {
@@ -351,13 +350,6 @@ header {
   transform: scale(1.03);
   cursor: pointer;
 }
-
-/* .dash-btn.dash-btn.new-transaction-btn:hover {
-  background-color: var(--light-green-bgcolor);
-  color: var(--primary-color);
-  border: 2px solid var(--sub-text-color);
-  box-shadow: 2px 2px 2px 2px var(--text-color);
-} */
 
 .dash-btn.dash-btn.manage-transaction-btn:hover {
   background-color: var(--balance-card-text-color);
@@ -469,14 +461,13 @@ header {
 .transaction-form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .transaction-form-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
-  /* align-items: end; */
 }
 
 .transaction-form-container .lbl-description,
@@ -490,18 +481,16 @@ header {
   color: var(--transaction-heading-color);
 }
 
-.transaction-form-container .input-description,
-.transaction-form-container .input-amount,
-.transaction-form-container .input-type,
-.transaction-form-container .input-category,
-.transaction-form-container .input-date {
+.transaction-form-container input,
+.transaction-form-container select {
   width: 100%;
   padding: 0.625rem;
   border: 1px solid #d1d5db;
   border-radius: 4px;
   font-size: 1rem;
   text-align: center;
-  /*added recently*/
+  font: inherit;
+  color: var(--transaction-table-heading-color) !important;
 }
 
 .form-btn {
@@ -521,7 +510,6 @@ header {
   background: linear-gradient(to right, var(--primary-color), var(--accent-color), var(--accent-color));
   color: rgba(0, 0, 0, 0.7);
   transform: scale(1.05);
-  /* border: 2px solid var(--sub-text-color); */
   box-shadow: 2px 2px 2px 2px var(--text-color);
 }
 
@@ -586,8 +574,8 @@ header {
 
 
 .transaction-list-edit-btn {
-  background-color: #e0f2fe;
-  color: #0369a1;
+  background-color: var(--balance-card-border-color);
+  color: var(--background-color);
   padding: 0.375rem 0.75rem;
   border: none;
   border-radius: 4px;
@@ -595,18 +583,21 @@ header {
   font-size: 0.875rem;
   margin-right: 0.5rem;
   display: inline-block;
+  width: 6rem;
 }
 
 .transaction-list-edit-btn:hover {
-  background-color: #bae6fd;
-  color: #075985;
+  background-color: var(--text-color);
+  color: var(--accent-color);
+  font-weight: 600;
   transform: scale(1.05);
-  box-shadow: 2px 2px 2px 2px var(--text-color);
+  text-transform: uppercase;
+  box-shadow: 2px 2px 2px 2px var(--light-gold-bgcolor);
 }
 
 .transaction-list-delete-btn {
-  background-color: #fee2e2;
-  color: var(--expense-card-text-color);
+  background-color: var(--expense-card-text-color);
+  color: var(--background-color);
   padding: 0.375rem 0.75rem;
   border: none;
   border-radius: 4px;
@@ -615,10 +606,12 @@ header {
 }
 
 .transaction-list-delete-btn:hover {
-  background-color: #fecaca;
-  color: #b91c1c;
+  background-color: #e14545;
+  color: #fbf9f9;
+  font-weight: 600;
   transform: scale(1.05);
-  box-shadow: 2px 2px 2px 2px var(--text-color);
+  text-transform: uppercase;
+  box-shadow: 2px 2px 2px 2px var(--sub-text-color);
 }
 
 /* Edit Transaction Page Styles */
@@ -843,6 +836,19 @@ header {
   cursor: pointer;
 }
  */
+
+.input-error {
+  border: 2px solid var(--expense-card-text-color) !important;
+  background-color: var(--expense-card-bgcolor);
+}
+
+.error-message {
+  color: var(--expense-card-text-color);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0 0;
+  font-weight: 500;
+  text-align: center;
+}
 
 
 /* Not Found Page Styles */

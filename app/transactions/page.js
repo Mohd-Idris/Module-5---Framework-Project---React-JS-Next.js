@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { categoriesData, transactionsData } from "@/app/data/transactionData";
+import { validateTransactionForm } from "@/app/utils/validate";
 
 // Transactions Data
 const transactionsList = transactionsData;
@@ -15,12 +16,16 @@ const formInputData = {
   amount: "",
   type: "",
   category: "",
-  date: new Date().toISOString().split("T")[0], // Set the default date to today's date in DD-MM-YYYY format
+  date: "",
+  // new Date().toISOString().split("T")[0], // Set the default date to today's date in DD-MM-YYYY format
 };
 
 export default function TransactionPage() {
   const [transactions, setTransactions] = useState(transactionsList);
+  // State to store the current values of the form inputs
   const [formData, setFormData] = useState(formInputData);
+  // State to store validation error messages
+  const [errors, setErrors] = useState({});
 
   // Handle Change Function
   const handleChange = (e) => {
@@ -28,19 +33,37 @@ export default function TransactionPage() {
     const { name, value } = e.target;
     // Keep all extisting data, and Change only the field you are on.
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      [name]: "",
+    }));
   };
 
   // Handle Submit Function
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    const validateValues = validateTransactionForm(formData);
+    setErrors(validateValues.errors);
+    if (!validateValues.isValid) {
+      const errorMessages = Object.values(validateValues.errors).join("\n");
+      // Show alert message contains all errors for the user to fix
+      // alert(`Please fix the following errors:\n${errorMessages}`);
+      return;
+    }
+    // If the form is valid, create a new transaction object with the formatted description
+    const finalFormData = {
+      ...formData,
+      description: validateValues.formattedDescription,
+    };
+
     const newTransaction = {
       id: Date.now(), // Generate a unique ID based on the current timestamp
-      description: formData.description,
-      amount: parseFloat(formData.amount),
-      type: formData.type,
-      category: formData.category,
-      date: formData.date,
+      description: finalFormData.description,
+      amount: parseFloat(finalFormData.amount),
+      type: finalFormData.type,
+      category: finalFormData.category,
+      date: finalFormData.date,
     };
     // Add the new transaction to the transactions array
     setTransactions([newTransaction, ...transactions]);
@@ -82,48 +105,57 @@ export default function TransactionPage() {
           <form onSubmit={handleSubmit} className="transaction-form">
             {/* Description Input */}
             <div className="transaction-form-container">
-              <div className="transaction-form-container">
+              <div>
                 <label htmlFor="description" className="lbl-description">
                   Description
                 </label>
                 <input
-                  className="input-description"
+                  // className="input-description"
+                  className={`input-description ${errors.description ? "input-error" : ""}`}
                   type="text"
                   name="description"
                   value={formData.description}
                   onChange={handleChange}
                   placeholder="e.g. Groceries"
-                  required
+                  // required
                 />
+                {errors.description && (
+                  <p className="error-message">{errors.description}</p>
+                )}
               </div>
 
               {/* Amount Input */}
-              <div className="transaction-form-container">
+              <div>
                 <label htmlFor="amount" className="lbl-amount">
                   Amount
                 </label>
                 <input
-                  className="input-amount"
+                  // className="input-amount"
+                  className={`amount-input ${errors.amount ? "input-error" : ""}`}
                   type="number"
                   name="amount"
                   value={formData.amount}
                   onChange={handleChange}
                   placeholder="e.g. 0.00"
-                  required
+                  // required
                 />
+                {errors.amount && (
+                  <p className="error-message">{errors.amount}</p>
+                )}
               </div>
 
               {/* Type Input */}
-              <div className="transaction-form-container">
+              <div>
                 <label htmlFor="type" className="lbl-type">
                   Type
                 </label>
                 <select
-                  className="input-type"
+                  // className="input-type"
+                  className={`type-input ${errors.type ? "input-error" : ""}`}
                   name="type"
                   value={formData.type}
                   onChange={handleChange}
-                  required
+                  // required
                 >
                   <option className="input-category-option" value="">
                     -- Select a type --
@@ -135,19 +167,21 @@ export default function TransactionPage() {
                     Expense
                   </option>
                 </select>
+                {errors.type && <p className="error-message">{errors.type}</p>}
               </div>
 
               {/* Category Input */}
-              <div className="transaction-form-container">
+              <div>
                 <label htmlFor="category" className="lbl-category">
                   Category
                 </label>
                 <select
-                  className="input-category"
+                  // className="input-category"
+                  className={`category-input ${errors.category ? "input-error" : ""}`}
                   name="category"
                   value={formData.category}
                   onChange={handleChange}
-                  required
+                  // required
                 >
                   <option className="input-category-option" value="">
                     -- Select a category --
@@ -162,21 +196,26 @@ export default function TransactionPage() {
                     </option>
                   ))}
                 </select>
+                {errors.category && (
+                  <p className="error-message">{errors.category}</p>
+                )}
               </div>
 
               {/* Date Input */}
-              <div className="transaction-form-container">
+              <div>
                 <label htmlFor="date" className="lbl-date">
                   Date
                 </label>
                 <input
-                  className="input-date"
+                  // className="input-date"
+                  className={`date-input ${errors.date ? "input-error" : ""}`}
                   type="date"
                   name="date"
                   value={formData.date}
                   onChange={handleChange}
-                  required
+                  // required
                 />
+                {errors.date && <p className="error-message">{errors.date}</p>}
               </div>
             </div>
             <button className="form-btn" type="submit">
