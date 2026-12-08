@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { categoriesData, transactionsData } from "@/app/data/transactionData";
+import { useEffect, useState } from "react";
+import { categoriesData } from "@/app/data/transactionData";
 import { validateTransactionForm } from "@/app/utils/validate";
 
 // Transactions Data
-const transactionsList = transactionsData;
+// const transactionsList = transactionsData;
 // Categories Data
 const categoriesList = categoriesData;
 
@@ -21,11 +21,21 @@ const formInputData = {
 };
 
 export default function TransactionPage() {
-  const [transactions, setTransactions] = useState(transactionsList);
+  const [transactions, setTransactions] = useState([]);
   // State to store the current values of the form inputs
   const [formData, setFormData] = useState(formInputData);
   // State to store validation error messages
   const [errors, setErrors] = useState({});
+
+  // Fetch all the transactions
+  useEffect(() => {
+    const fetchTransactions = async () => {
+      const res = await fetch("/api/transactions");
+      const data = await res.json();
+      setTransactions(data);
+    };
+    fetchTransactions();
+  }, []);
 
   // Handle Change Function
   const handleChange = (e) => {
@@ -40,54 +50,50 @@ export default function TransactionPage() {
   };
 
   // Handle Submit Function
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const validateValues = validateTransactionForm(formData);
-    setErrors(validateValues.errors);
-    if (!validateValues.isValid) {
-      const errorMessages = Object.values(validateValues.errors).join("\n");
-      // Show alert message contains all errors for the user to fix
-      // alert(`Please fix the following errors:\n${errorMessages}`);
-      return;
-    }
-    // If the form is valid, create a new transaction object with the formatted description
-    const finalFormData = {
-      ...formData,
-      description: validateValues.formattedDescription,
-    };
+    const { isValid, errors: formErrors } = validateTransactionForm(formData);
+    setErrors(formErrors);
 
-    const newTransaction = {
-      id: Date.now(), // Generate a unique ID based on the current timestamp
-      description: finalFormData.description,
-      amount: parseFloat(finalFormData.amount),
-      type: finalFormData.type,
-      category: finalFormData.category,
-      date: finalFormData.date,
-    };
-    // Add the new transaction to the transactions array
-    setTransactions([newTransaction, ...transactions]);
-    // Add a success message to the user
-    alert(`Transaction "${newTransaction.description}" added successfully!`);
-    // Reset Form
+    if (!isValid) return;
+
+    // Send POST request to API
+    await fetch("/api/transactions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
+
+    // Reset the form Inputs
     setFormData(formInputData);
+
+    // Referesh the Transactions list
+    const res = await fetch("/api/transactions");
+    const newDataList = await res.json();
+    setTransactions(newDataList);
   };
 
   // Handle Delete Functionlity
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
+    const deleteTransacion = transactions.find((t) => t.id === id)?.description;
     // show a confirmation dialog before deleting the transaction
     if (
       // Check if the user confirms the deletion
       !confirm(
-        `Are you sure you want to delete ${transactions.find((t) => t.id === id)?.description} transaction?`,
+        `Are you sure you want to delete ${deleteTransacion} transaction?`,
       )
     ) {
       return;
     }
-    // Filter out the transaction with the matching ID from the transactions array
-    setTransactions(
-      transactions.filter((transaction) => transaction.id !== id),
-    );
+
+    // Call Delete API endpoint
+    await fetch(`/api/transactions/${id}`, { method: "DELETE" });
+
+    // Referesh the Transactions list
+    const res = await fetch("/api/transactions");
+    const newDataList = await res.json();
+    setTransactions(newDataList);
   };
 
   return (
