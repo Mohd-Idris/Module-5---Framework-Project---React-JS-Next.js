@@ -48,7 +48,7 @@ export default function NavBar() {
         <div className="nav-links-container" style={NavBarLinksContainerStyle}>
           <Link
             href="/"
-            className={pathname === "/" ? "active" : ""}
+            className={`navbar-link ${pathname === "/" ? "active" : ""}`}
             style={LinkStyle}
           >
             Home
@@ -56,7 +56,7 @@ export default function NavBar() {
 
           <Link
             href="/dashboard"
-            className={pathname === "/dashboard" ? "active" : ""}
+            className={`navbar-link ${pathname === "/dashboard" ? "active" : ""}`}
             style={LinkStyle}
           >
             Dashboard
@@ -64,21 +64,21 @@ export default function NavBar() {
 
           <Link
             href="/transactions"
-            className={pathname === "/transactions" ? "active" : ""}
+            className={`navbar-link ${pathname === "/transactions" ? "active" : ""}`}
             style={LinkStyle}
           >
             Transactions
           </Link>
           <Link
             href="/categories"
-            className={pathname === "/categories" ? "active" : ""}
+            className={`navbar-link ${pathname === "/categories" ? "active" : ""}`}
             style={LinkStyle}
           >
             Categories
           </Link>
           <Link
             href="/faq"
-            className={pathname === "/faq" ? "active" : ""}
+            className={`navbar-link ${pathname === "/faq" ? "active" : ""}`}
             style={LinkStyle}
           >
             FAQ

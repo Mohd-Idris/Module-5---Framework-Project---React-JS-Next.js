@@ -15,10 +15,8 @@ import { transactionsData, categoriesData } from "@/app/data/transactionData";
 export default function EditTransactionPage() {
   // Get the transaction ID from the URL parameters using useParams
   const params = useParams();
-
   // Destructure the id from params
   const { id } = params;
-
   // Convert the id from string to number (Base 10 - Normal Decimal Numbers) to match the transaction IDs in the data
   const transactionId = parseInt(id, 10);
 
@@ -38,13 +36,18 @@ export default function EditTransactionPage() {
   const [formData, setFormData] = useState(formInputData);
   // State to store validation error messages
   const [errors, setErrors] = useState({});
+  const [transactionExists, setTransactionExists] = useState(true);
 
   useEffect(() => {
-    // Find the transaction with the matching ID from the transactionsData array
-    const transaction = transactionsData.find((t) => t.id === transactionId);
+    const fetchTransaction = async () => {
+      const res = await fetch(`/api/transactions/${transactionId}`);
 
-    // If a transaction is found, set the form data to the transaction's data
-    if (transaction) {
+      if (!res.ok) {
+        setTransactionExists(false);
+        return;
+      }
+
+      const transaction = await res.json();
       setFormData({
         description: transaction.description,
         amount: transaction.amount,
@@ -52,8 +55,8 @@ export default function EditTransactionPage() {
         category: transaction.category,
         date: transaction.date,
       });
-      // setTransactionFound(true);
-    }
+    };
+    fetchTransaction();
   }, [transactionId]); // Run this effect whenever the transactionId changes
 
   // Handle Change Function
@@ -62,10 +65,11 @@ export default function EditTransactionPage() {
     const { name, value } = e.target;
     // Keep all extisting data, and Change only the field you are on.
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   // Handle Submit Function
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Run Validation function on the current form data
@@ -75,11 +79,8 @@ export default function EditTransactionPage() {
 
     // Check if the form is invalid
     if (!validateValues.isValid) {
-      // Log the error messages
-      // console.log("Form invalid");
-      // Extract all error messages and join them with new lines
+      // Extract all error messages and join them with new lines & then show the error(s) for the user to fix
       const errorMessages = Object.values(validateValues.errors).join("\n");
-      // Then Show the error(s) for the user to fix
       // Stop the form submission if there are errors
       return;
     }
@@ -88,13 +89,23 @@ export default function EditTransactionPage() {
       ...formData,
       description: validateValues.formattedDescription,
     };
-    // Log the updated transaction data to the console for debugging purposes
-    console.log("Updated Transaction:", finalFormData);
+
+    await fetch(`/api/transactions/${transactionId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(finalFormData),
+    });
+
     // display a message to the user that the transaction has been updated successfully
     alert("✅ Transaction updated successfully!");
+
     // Navigate back to the transactions page after saving the changes
     router.push("/transactions");
   };
+
+  if (!transactionExists) {
+    return <NotFound />;
+  }
 
   return (
     <section>

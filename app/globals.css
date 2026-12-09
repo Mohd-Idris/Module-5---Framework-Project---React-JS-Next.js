@@ -59,7 +59,7 @@ header {
 }
 
 .nav-bar-container .logo {
-  background: linear-gradient(to left, var(--text-color));
+  /* background: linear-gradient(to left, var(--light-green-bgcolor), var(--primary-color)); */
   font-size: 1.5rem !important;
   padding: 0.5rem;
   outline: none;
@@ -74,8 +74,14 @@ header {
 
 .nav-bar-container .logo:hover,
 .nav-bar-container .logo i:hover {
-  color: var(--background-color) !important;
+  color: var(--text-color) !important;
   transform: scale(1.05);
+}
+
+.nav-links-container .navbar-link:hover {
+  color: var(--accent-color) !important;
+  border: 1px dotted var(--background-color);
+  padding: 0 0.2rem;
 }
 
 .nav-bar-span {
@@ -265,6 +271,7 @@ header {
   background-color: var(--light-green-bgcolor);
   border-radius: 8px;
   border-left: 4px solid var(--primary-color);
+  text-align: center;
 }
 
 .dash-card-heading {
@@ -280,14 +287,22 @@ header {
 
 .dash-card-heading.card-heading-1 i {
   color: var(--primary-color);
+  font-size: 1.5rem;
 }
 
 .dash-card-heading.card-heading-2 i {
   color: var(--expense-card-text-color);
+  font-size: 1.5rem;
 }
 
 .dash-card-heading.card-heading-3 i {
   color: var(--balance-card-text-color);
+  font-size: 1.5rem;
+}
+
+.dash-card-heading.card-heading-4 i {
+  color: rgb(210, 126, 52);
+  font-size: 1.5rem;
 }
 
 
@@ -300,6 +315,7 @@ header {
 .dash-card-container .dash-card-2 {
   background-color: var(--expense-card-bgcolor);
   border-color: var(--expense-card-text-color);
+  text-align: center;
 }
 
 .dash-card-container .card-heading-2,
@@ -310,11 +326,23 @@ header {
 .dash-card-container .dash-card-3 {
   background-color: var(--light-gold-bgcolor);
   border-color: var(--balance-card-border-color);
+  text-align: center;
 }
 
 .dash-card-container .card-heading-3,
 .dash-card-container .card-text-3 {
   color: var(--balance-card-text-color);
+}
+
+.dash-card-container .dash-card-4 {
+  background-color: rgb(244, 218, 195);
+  border-color: rgb(210, 126, 52);
+  text-align: center;
+}
+
+.dash-card-container .card-heading-4,
+.dash-card-container .card-text-4 {
+  color: rgb(52, 49, 49);
 }
 
 .dash-button-container {

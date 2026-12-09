@@ -2,20 +2,33 @@
 
 import Link from "next/link";
 import { transactionsData } from "@/app/data/transactionData";
+import { useEffect, useState } from "react";
 
 // Transactions Data
 const transactionData = transactionsData;
 
 export default function DashboardPage() {
-  const totalIncome = transactionData
-    .filter((transaction) => transaction.type === "Income")
-    .reduce((sum, transaction) => sum + Math.abs(transaction.amount), 0);
+  const [transactions, setTransactions] = useState([]);
+  useEffect(() => {
+    const fetchRescentTransaction = async () => {
+      const res = await fetch("/api/transactions");
+      const data = await res.json();
+      setTransactions(data);
+    };
+    fetchRescentTransaction();
+  }, []);
 
-  const totalExpense = transactionData
+  const totalIncome = transactions
+    .filter((transaction) => transaction.type === "Income")
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
+
+  const totalExpense = transactions
     .filter((transaction) => transaction.type === "Expense")
-    .reduce((sum, transaction) => sum + Math.abs(transaction.amount), 0);
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
 
   const balance = totalIncome - totalExpense;
+  const totalTransactions = transactions.length;
+  const recentTransactions = transactions.slice(0, 5);
 
   return (
     <section>
@@ -59,6 +72,13 @@ export default function DashboardPage() {
               €{balance.toFixed(2)}
             </p>
           </div>
+          {/* Total Transactions */}
+          <div className="dash-card-item dash-card-4">
+            <h3 className="dash-card-heading card-heading-4">
+              <i className="fa-solid fa-calculator"></i>Total Transactions
+            </h3>
+            <p className="dash-card-text card-text-4">{totalTransactions}</p>
+          </div>
         </div>
 
         {/* Quick Actions */}
@@ -86,7 +106,7 @@ export default function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {transactionData.map((transaction) => (
+                {recentTransactions.map((transaction) => (
                   <tr
                     key={transaction.id}
                     className="dash-transaction-table-body-row"
