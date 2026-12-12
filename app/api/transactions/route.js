@@ -21,5 +21,5 @@ export async function POST(request) {
   // Add the transaction at the top of the list
   transactionsData.unshift(newTransaction);
 
-  return (Response.json(newTransaction), { status: 201 });
+  return Response.json(newTransaction, { status: 201 });
 }

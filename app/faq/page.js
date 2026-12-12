@@ -34,7 +34,7 @@ export default function FAQPage() {
       id: 4,
       question: "Can I Edit or Delete a Transaction?",
       answer: `Yes!, you can edit or delete a transaction at any time. Simply navigate to the "Transactions" section,
-         find the transaction you want to modify, by clicking on the "Edit" or "Delete" button.`,
+         find the transaction you want to modify, by clicking on the "Edit" or delete it by clicking on "Delete" button.`,
     },
     {
       id: 5,
