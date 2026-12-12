@@ -26,12 +26,6 @@
   --transaction-heading-color: #374151;
   --transaction-table-heading-color: #6b7280;
 
-
-  /* --primary-color: #4caf50; 
-  --secondary-color: #f44336;
-  --background-color: #f5f5f5;
-  --text-color: #333;
-  --font-family: 'Geist', sans-serif;*/
 }
 
 body {
@@ -50,6 +44,19 @@ body {
   font-weight: bold;
 }
 
+.input-error {
+  border: 2px solid var(--expense-card-text-color) !important;
+  background-color: var(--expense-card-bgcolor);
+}
+
+.error-message {
+  color: var(--expense-card-text-color);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0 0;
+  font-weight: 500;
+  text-align: center;
+}
+
 /* Navigation Bar Styles */
 header {
   position: sticky;
@@ -59,7 +66,6 @@ header {
 }
 
 .nav-bar-container .logo {
-  /* background: linear-gradient(to left, var(--light-green-bgcolor), var(--primary-color)); */
   font-size: 1.5rem !important;
   padding: 0.5rem;
   outline: none;
@@ -74,7 +80,7 @@ header {
 
 .nav-bar-container .logo:hover,
 .nav-bar-container .logo i:hover {
-  color: var(--text-color) !important;
+  color: var(--light-gold-bgcolor) !important;
   transform: scale(1.05);
 }
 
@@ -200,7 +206,6 @@ header {
 .faq-content:hover,
 .faq-item:hover {
   background-color: var(--light-gold-bgcolor);
-  /* border: 3px solid var(--text-color); */
   box-shadow: 1px 1px 5px var(--light-green-bgcolor);
   transform: scale(1.03);
   cursor: pointer;
@@ -226,25 +231,6 @@ header {
   margin-top: 0.75rem;
   line-height: 1.6;
 }
-
-/* .faq-container-1 {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 2rem 4rem;
-}
-
-.faq-heading-1 {
-  text-align: center;
-  margin-bottom: 2.5rem;
-  color: var(--primary-color);
-}
-
-.faq-content-1 {
-  border-radius: 8px;
-  overflow: hidden;
-  border-left: 4px solid var(--primary-color);
-  background-color: var(--light-green-bgcolor);
-} */
 
 /* Dashboard Page Styles */
 .dashboard-container {
@@ -362,6 +348,12 @@ header {
 
 .dash-btn.new-transaction-btn {
   color: var(--background-color);
+  transition: all 0.3s ease;
+}
+
+.new-transaction-btn:hover {
+  background: linear-gradient(to right, var(--primary-color), var(--accent-color)) !important;
+  color: var(--background-color) !important;
 }
 
 .dash-btn.manage-transaction-btn {
@@ -451,10 +443,6 @@ header {
   font-weight: 500;
 }
 
-/* .dash-transaction-link i {
-  margin-right: 0.2rem; 
-} */
-
 /* Transactions Page Styles */
 .transaction-container {
   max-width: 1200px;
@@ -531,12 +519,13 @@ header {
   font-weight: 600;
   align-self: flex-start;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .form-btn:hover,
 .new-transaction-btn:hover {
-  background: linear-gradient(to right, var(--primary-color), var(--accent-color), var(--accent-color));
-  color: rgba(0, 0, 0, 0.7);
+  background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+  color: var(--background-color);
   transform: scale(1.05);
   box-shadow: 2px 2px 2px 2px var(--text-color);
 }
@@ -647,7 +636,6 @@ header {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
-  /* background-color: var(--light-gold-bgcolor); */
   border-radius: 12px;
   box-shadow: 0 2px 8px var(--light-green-bgcolor);
 }
@@ -678,15 +666,14 @@ header {
   border-radius: 4px;
   font-weight: 500;
   margin-bottom: 1.5rem;
-  transition: color 0.3s ease;
-  z-index: 999;
+  transition: all 0.3s ease;
 }
 
-.back-link:hover {
-  background: linear-gradient(to right, var(--primary-color), var(--accent-color), var(--accent-color));
-  color: rgba(0, 0, 0, 0.7);
+.back-link:hover,
+.categories-container .back-link:hover {
+  background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+  color: var(--background-color);
   transform: scale(1.05);
-  /* border: 2px solid var(--sub-text-color); */
   box-shadow: 2px 2px 2px 2px var(--text-color);
 }
 
@@ -696,7 +683,6 @@ header {
   gap: 1.25rem;
   margin: 0 auto;
   max-width: 600px;
-  /* border: 1px solid red; */
   border-radius: 8px;
   box-shadow: 1px 1px 10px 1px var(--primary-color);
 }
@@ -712,7 +698,6 @@ header {
   color: var(--transaction-heading-color);
   margin: 0.5rem 5.5rem;
   font-weight: 500;
-  /* font-size: 0.95rem; */
 }
 
 .edit-transaction-form-container input,
@@ -739,7 +724,6 @@ header {
   justify-content: center;
   gap: 1rem;
   margin: 1.5rem 0;
-  /* margin-top: 1.5rem; */
   flex-wrap: wrap;
 }
 
@@ -767,116 +751,153 @@ header {
   scale: (0.98);
 }
 
-/* .form-cancel-btn {
-  background-color: var(--expense-card-text-color);
-  color: var(--background-color);
-  padding: 0.875rem 1.5rem;
-  display: inline-flex;
-  gap: 0.5rem;
-  align-items: center;
-  border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-} */
-
 .form-cancel-btn:hover {
   background-color: var(--expense-card-text-color);
   color: var(--background-color);
   transform: scale(1.05);
   border: 1px solid var(--background-color);
-  /* box-shadow: 2px 2px 2px 2px var(--text-color); */
 }
 
-/* .edit-transaction-form-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+
+/* Categories Page Styles */
+.categories-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
 }
 
-.edit-transaction-container label {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-weight: 500;
-  color: var(--transaction-heading-color);
-}
-
-.edit-transaction-container input,
-.edit-transaction-container select {
-  width: 100%;
-  padding: 0.625rem;
-  border: 1px solid var(--background-color);
-  border-radius: 4px;
-  font-size: 1rem;
+.categories-heading {
+  color: var(--primary-color);
+  font-size: 1.85rem;
+  margin-bottom: 0.7rem;
   text-align: center;
 }
 
-.edit-transaction-container .edit-form-btn {
-  background-color: var(--primary-color);
+.categories-text-admin {
+  background: var(--light-green-bgcolor);
+  color: var(--sub-text-color);
+  border-right: 5px solid var(--primary-color);
+  border-left: 5px solid var(--primary-color);
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-radius: 4px;
+}
+
+.categories-text-admin i {
+  font-size: 1.3rem;
+}
+
+.categories-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.category-card {
+  background: var(--light-gold-bgcolor);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--sub-text-color);
+  border-radius: 8px;
+
+}
+
+.category-card:hover {
+  cursor: progress;
+  box-shadow: 0 5px 6px 2px var(--accent-color);
+  transform: scale(1.05);
+}
+
+.category-name {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.category-description {
+  color: var(--transaction-table-heading-color);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.category-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.category-edit-btn {
+  background: var(--balance-card-border-color);
   color: var(--background-color);
-  padding: 0.625rem 1.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
   border: none;
   border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 600;
-  align-self: flex-start;
   cursor: pointer;
 }
 
-.edit-transaction-container .edit-form-btn:hover {
-  background: linear-gradient(to right, var(--primary-color), var(--accent-color), var(--accent-color));
-  color: rgba(0, 0, 0, 0.7);
+.category-edit-btn:hover {
+  background-color: var(--text-color);
+  color: var(--accent-color);
+  font-weight: 600;
   transform: scale(1.05);
-  box-shadow: 2px 2px 2px 2px var(--text-color);
+  text-transform: uppercase;
+  box-shadow: 2px 2px 2px 2px var(--light-gold-bgcolor);
 }
 
-.edit-transaction-container .edit-form-btn i {
+.category-delete-btn {
+  background: var(--expense-card-text-color);
   color: var(--background-color);
-  margin-right: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
-.edit-transaction-container .button-container {
-  margin-top: 1rem;
+.category-delete-btn:hover {
+  background: var(--expense-card-text-color);
+  color: #fbf9f9;
+  font-weight: 600;
+  transform: scale(1.05);
+  text-transform: uppercase;
+  box-shadow: 2px 2px 2px 2px var(--sub-text-color);
+}
+
+.add-category-container {
   display: flex;
   gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
 }
 
-.edit-transaction-container .button-container .form-cancel-btn {
-  background-color: var(--expense-card-text-color);
+.add-category-container .add-category-btn {
+  background: var(--primary-color);
   color: var(--background-color);
-  padding: 0.625rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
+  cursor: not-allowed;
+}
 
-  background-color: var(--primary-color);
+.add-category-container .add-category-btn:hover {
+  background-color: var(--sub-text-color);
   color: var(--background-color);
-  padding: 0.625rem 1.5rem;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 600;
-  align-self: flex-end;
-  cursor: pointer;
-}
- */
-
-.input-error {
-  border: 2px solid var(--expense-card-text-color) !important;
-  background-color: var(--expense-card-bgcolor);
+  opacity: 0.7;
 }
 
-.error-message {
-  color: var(--expense-card-text-color);
-  font-size: 0.85rem;
-  margin: 0.25rem 0 0 0;
-  font-weight: 500;
-  text-align: center;
+.add-category-container .back-link {
+  display: inline-block;
+  color: var(--background-color);
 }
+
 
 
 /* Not Found Page Styles */

@@ -61,25 +61,36 @@ export const categoriesData = [
   {
     id: 1,
     name: "Food & Groceries",
+    description: "Everyday food and supermarket shopping",
   },
   {
     id: 2,
     name: "Transport",
+    description: "Bus, Train, Taxi, and even Fuel costs",
   },
   {
     id: 3,
     name: "Entertainment",
+    description: "Moives, Events, Video Games, Hobbies, and Outings",
   },
   {
     id: 4,
     name: "Utilities",
+    description: "Electricity, Gas, Water, and Internet bills",
   },
   {
     id: 5,
     name: "Salary",
+    description: "Monthly income",
   },
   {
     id: 6,
     name: "Others",
+    description: "Anything else",
+  },
+  {
+    id: 7,
+    name: "Vecation",
+    description: "Spend your free time with your family and friends.",
   },
 ];
