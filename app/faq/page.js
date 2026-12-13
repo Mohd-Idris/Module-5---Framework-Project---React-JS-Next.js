@@ -38,6 +38,16 @@ export default function FAQPage() {
     },
     {
       id: 5,
+      question: "How do I create a new account?",
+      answer: `Click on the "Sign Up" button on the Home Page, Fill all required info on Sign Up page, and then click on "Sign Up" button.`,
+    },
+    {
+      id: 6,
+      question: "I already have an account, How do I log in?",
+      answer: `Click on the "Sign In" button on the Home Page, Fill all required info on Sign In page, and then click on "Sign In" button.`,
+    },
+    {
+      id: 7,
       question: "How do you store my data?",
       answer: `Your data is stored securely in a database. We use encryption and other security measures to protect your personal information
          and financial data. Nothing is shared with third parties.`,
@@ -45,7 +55,7 @@ export default function FAQPage() {
   ];
 
   return (
-    <section>
+    <section style={{ marginTop: "2rem" }}>
       <div
         style={{ maxWidth: "800px", margin: "0 auto", padding: "0 2rem 4rem" }}
       >
