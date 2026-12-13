@@ -900,7 +900,8 @@ header {
 }
 
 /* Sign In Page Styles */
-.sign-in-section {
+.sign-in-section,
+.sign-up-section {
   min-height: 85vh;
   display: flex;
   justify-content: center;
@@ -909,7 +910,8 @@ header {
   background-color: var(--text-color) !important;
 }
 
-.sign-in-card {
+.sign-in-card,
+.sign-up-card {
   width: 100%;
   max-width: 420px;
   /* background-color: var(--background-color); */
@@ -920,30 +922,41 @@ header {
   transition: all 0.3s ease-in-out;
 }
 
-.sign-in-heading {
+.sign-in-heading,
+.sign-up-heading {
   color: var(--primary-color);
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
   text-align: center;
 }
 
-.sign-in-form {
+.sign-in-heading i,
+.sign-up-heading i {
+  margin-right: 0.7rem;
+  font-size: 1.5rem;
+}
+
+.sign-in-form,
+.sign-up-form {
   display: flex;
   gap: 1rem;
   flex-direction: column;
 }
 
-.sign-in-form-group {
+.sign-in-form-group,
+.sign-up-form-group {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.sign-in-form-group label {
+.sign-in-form-group label,
+.sign-up-form-group label {
   color: var(--text-color);
   font-weight: 500;
 }
 
-.sign-in-form-group input {
+.sign-in-form-group input,
+.sign-up-form-group input {
   padding: 0.75rem;
   border: 1px solid var(--background-color);
   border-radius: 10px;
@@ -952,10 +965,16 @@ header {
   outline: none;
 }
 
-.sign-in-form-group-remember-me {
+.sign-in-form-group-remember-me,
+.sign-up-form-group-terms {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.sign-in-form-group-remember-me:hover,
+.sign-up-form-group-terms:hover {
+  text-decoration: underline;
 }
 
 .forget-password {
@@ -971,7 +990,8 @@ header {
   text-decoration: underline;
 }
 
-.sign-in-btn {
+.sign-in-btn,
+.sign-up-btn {
   background-color: var(--primary-color);
   color: var(--background-color);
   padding: 0.8rem;
@@ -983,7 +1003,8 @@ header {
   transition: all 0.3s ease;
 }
 
-.sign-in-btn:hover {
+.sign-in-btn:hover,
+.sign-up-btn:hover {
   background: linear-gradient(to right, var(--primary-color), var(--accent-color));
   color: var(--background-color);
   transform: scale(1.05);
@@ -991,17 +1012,20 @@ header {
   box-shadow: 2px 2px 2px 2px var(--text-color);
 }
 
-.sign-in-text {
+.sign-in-text,
+.sign-up-text {
   margin-top: 1.5rem;
   text-align: center;
 }
 
-.sign-in-link {
+.sign-in-link,
+.sign-up-link {
   color: var(--primary-color);
   font-weight: 600;
 }
 
-.sign-in-link:hover {
+.sign-in-link:hover,
+.sign-up-link:hover {
   color: var(--balance-card-border-color);
   text-decoration: underline;
 }

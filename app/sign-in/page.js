@@ -46,7 +46,7 @@ export default function SignInPage() {
         {/* Register Now Link */}
         <p className="sign-in-text">
           Don't you have an account?{" "}
-          <Link href="/signup" className="sign-in-link">
+          <Link href="/sign-up" className="sign-in-link">
             Register Now!
           </Link>
         </p>
