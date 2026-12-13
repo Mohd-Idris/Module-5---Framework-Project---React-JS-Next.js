@@ -10,7 +10,7 @@ export default function NavBar() {
   const navBarStyle = {
     backgroundColor: "var(--primary-color)",
     padding: "1rem 2rem",
-    marginBottom: "2rem",
+    // marginBottom: "2rem",
     borderBottom: "1px solid var(--text-color)",
   };
 
@@ -82,6 +82,13 @@ export default function NavBar() {
             style={LinkStyle}
           >
             FAQ
+          </Link>
+          <Link
+            href="/sign-in"
+            className={`navbar-link ${pathname === "/sign-in" ? "active" : ""}`}
+            style={LinkStyle}
+          >
+            Sign In
           </Link>
         </div>
       </div>

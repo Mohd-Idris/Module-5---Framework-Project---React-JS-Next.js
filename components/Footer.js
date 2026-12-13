@@ -3,7 +3,7 @@ export default function Footer() {
     backgroundColor: "var(--primary-color)",
     color: "var(--background-color)",
     padding: "2rem",
-    marginTop: "4rem",
+    // marginTop: "4rem",
   };
 
   const footerContainerStyle = {
