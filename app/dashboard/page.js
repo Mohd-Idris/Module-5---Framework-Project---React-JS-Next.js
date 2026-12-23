@@ -121,7 +121,7 @@ export default function DashboardPage() {
                           : "expense-table"
                       }
                     >
-                      {transaction.type === "Income" ? "+" : "-"}£
+                      {transaction.type === "Income" ? "+" : "-"}€
                       {Math.abs(transaction.amount).toFixed(2)}
                     </td>
                     <td className="dash-transaction-table-body-cell">

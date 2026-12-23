@@ -81,7 +81,7 @@ export default function TransactionPage() {
     if (
       // Check if the user confirms the deletion
       !confirm(
-        `Are you sure you want to delete ${deleteTransacion} transaction?`,
+        `Are you sure you want to delete "${deleteTransacion}" transaction?`,
       )
     ) {
       return;

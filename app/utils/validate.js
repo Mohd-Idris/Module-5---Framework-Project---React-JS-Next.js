@@ -47,7 +47,8 @@ export const validateTransactionForm = (formData) => {
     // Get today's date and set the time to midnight for accurate comparison
     const today = new Date();
     // Set the time to midnight for accurate comparison
-    today.setHours(0, 0, 0, 0);
+    // today.setHours(0, 0, 0, 0);
+    today.setHours(23, 59, 59, 999);
 
     if (isNaN(selectedDate.getTime())) {
       errors.date = "Please enter a valid date e.g. YYYY-MM-DD.";
@@ -63,3 +64,45 @@ export const validateTransactionForm = (formData) => {
     formattedDescription: titleCase(descriptionTrimmed),
   };
 };
+
+export const validateLoginInput = (formInputs) => {
+  // Initialize an empty object to store any validation errors
+  const errors = {};
+  // Trim the description and amount fields to remove any leading or trailing whitespace
+  const userNameTrimmed = formInputs.userName.trim();
+  const passwordTrimmed = formInputs.password.trim();
+
+  // Validate the username field to ensure it is not empty
+  if (!userNameTrimmed) {
+    errors.userName = "Username is required.";
+  }
+  // Validate the password field to ensure it is not empty
+  if (!passwordTrimmed) {
+    errors.password = "Password is required.";
+  }
+
+  // Return an object containing the errors, a boolean indicating if the form is valid, and the formatted description
+  return {
+    errors,
+    isValid: Object.keys(errors).length === 0,
+  };
+};
+
+export function validateEmail(email) {
+  // Valid the pattern of the email input using Regex Pattern
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,8}$/;
+  return emailRegex.test(email);
+}
+export function validatePassword(password) {
+  // Valid the pattern of the password input using Regex Pattern
+  const passwordRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d@$!%*#?&]{8,}$/;
+  // return passwordRegex.test(password);
+  return passwordRegex.test(password);
+}
+export function validateFullName(name) {
+  // Valid the pattern of the password input using Regex Pattern
+  const fullNameRegex = /^[a-zA-Z '.-]{2,}$/;
+  // return passwordRegex.test(password);
+  return fullNameRegex.test(name);
+}

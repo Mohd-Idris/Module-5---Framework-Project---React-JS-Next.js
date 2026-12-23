@@ -57,6 +57,16 @@ body {
   text-align: center;
 }
 
+.terms-error-message {
+  background-color: var(--expense-card-bgcolor);
+  color: var(--expense-card-text-color);
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+  border-left: 4px solid var(--expense-card-text-color);
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
 /* Navigation Bar Styles */
 header {
   position: sticky;
@@ -968,9 +978,14 @@ header {
 .sign-in-form-group-remember-me,
 .sign-up-form-group-terms {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
+  margin: 1rem 0 0.25rem;
 }
+
+/* .sign-up-form-group-terms {
+  margin: 1rem 0 0.25rem;
+} */
 
 .sign-in-form-group-remember-me:hover,
 .sign-up-form-group-terms:hover {
@@ -1043,6 +1058,7 @@ header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  margin-top: 4rem;
 }
 
 .not-found-page-heading {
@@ -1071,6 +1087,9 @@ header {
   gap: 1rem;
   flex-wrap: wrap;
   justify-content: center;
+  /* align-items: center; */
+  /* margin-top: 4rem; */
+  margin-bottom: 7rem;
 }
 
 .not-found-page-link {

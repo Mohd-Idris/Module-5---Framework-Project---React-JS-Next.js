@@ -94,3 +94,16 @@ export const categoriesData = [
     description: "Spend your free time with your family and friends.",
   },
 ];
+
+export const loginData = [
+  {
+    id: 1,
+    userName: "mo@mymail.com",
+    password: "mo123456",
+  },
+  {
+    id: 2,
+    userName: "test@mymail.com",
+    password: "test1234",
+  },
+];
