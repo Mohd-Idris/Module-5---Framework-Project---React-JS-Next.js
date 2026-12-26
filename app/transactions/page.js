@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { categoriesData } from "@/app/data/transactionData";
-import { validateTransactionForm } from "@/app/utils/validate";
+import { titleCase, validateTransactionForm } from "@/app/utils/validate";
 
 // Transactions Data
 // const transactionsList = transactionsData;
 // Categories Data
-const categoriesList = categoriesData;
+// const categoriesList = categoriesData;
 
 // Form Inputs Data
 const formInputData = {
@@ -21,11 +21,48 @@ const formInputData = {
 };
 
 export default function TransactionPage() {
+  // State to store all fetched transactions from the API
   const [transactions, setTransactions] = useState([]);
   // State to store the current values of the form inputs
   const [formData, setFormData] = useState(formInputData);
-  // State to store validation error messages
+  // State to store ALL validation error messages
   const [errors, setErrors] = useState({});
+
+  // State to control the category pop-up modal is visible or not
+  const [showCategoryModal, setShowCategoryModal] = useState(false);
+  // State to store the name of category that the user types inside the pop-up modal
+  const [newCategoryName, setNewCategoryName] = useState("");
+  // State to hold ALL categories (default ones) plus the custom categories (created by the user)
+  const [addCategory, setAddCategory] = useState(categoriesData);
+
+  // Function that runs when the user clicks on "Save Category" inside the pop-up madal
+  const handleCreatecategory = () => {
+    const categoryNameTrimmed = newCategoryName.trim();
+    if (!categoryNameTrimmed) {
+      alert("You should add a category name first!");
+      return;
+    }
+    // Make the first letter of each word CAPITALIZED
+    const formattedCategoryName = titleCase(categoryNameTrimmed);
+    // Testing the saving, but later on will be switched to backend
+    console.log("New Category created:", categoryNameTrimmed);
+    // Add new custom category into the categories state array
+    setAddCategory((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        name: formattedCategoryName,
+        description: "",
+      },
+    ]);
+    alert(
+      `You've been added "${formattedCategoryName}" to your Categories field`,
+    );
+    // Reset the Category Name input
+    setNewCategoryName("");
+    // Hide/Close the Category pop-up modal
+    setShowCategoryModal(false);
+  };
 
   // Fetch all the transactions
   useEffect(() => {
@@ -192,7 +229,7 @@ export default function TransactionPage() {
                   <option className="input-category-option" value="">
                     -- Select a category --
                   </option>
-                  {categoriesList.map((category) => (
+                  {addCategory.map((category) => (
                     <option
                       className="input-category-option"
                       key={category.id}
@@ -205,6 +242,17 @@ export default function TransactionPage() {
                 {errors.category && (
                   <p className="error-message">{errors.category}</p>
                 )}
+                {/* <button
+                  className="add-new-category-btn"
+                  type="button"
+                  // onClick={() => setShowCategoryModal(true)}
+                  onClick={() => {
+                    console.log("button clicked");
+                    setShowCategoryModal(true);
+                  }}
+                >
+                  <i className="fa-solid fa-plus"></i>Create New Category
+                </button> */}
               </div>
 
               {/* Date Input */}
@@ -224,9 +272,22 @@ export default function TransactionPage() {
                 {errors.date && <p className="error-message">{errors.date}</p>}
               </div>
             </div>
-            <button className="form-btn" type="submit">
-              <i className="fa-solid fa-plus"></i> Add Transaction
-            </button>
+            <div className="form-buttons-container">
+              <button className="form-btn" type="submit">
+                <i className="fa-solid fa-plus"></i> Add Transaction
+              </button>
+              <button
+                className="add-new-category-btn"
+                type="button"
+                // onClick={() => setShowCategoryModal(true)}
+                onClick={() => {
+                  console.log("button clicked");
+                  setShowCategoryModal(true);
+                }}
+              >
+                <i className="fa-solid fa-puzzle-piece"></i>Create New Category
+              </button>
+            </div>
           </form>
         </div>
         {/* Transactions List - READ */}
@@ -292,6 +353,36 @@ export default function TransactionPage() {
           )}
         </div>
       </div>
+      {showCategoryModal && (
+        <div className="modal-overlay">
+          <div className="modal-card">
+            <h3 className="sub-sub-heading">Create New Category</h3>
+            <input
+              className="modal-input"
+              type="text"
+              value={newCategoryName}
+              onChange={(e) => setNewCategoryName(e.target.value)}
+              placeholder="Enter New Category Name"
+            />
+            <div className="modal-buttons">
+              <button
+                className="modal-save-btn"
+                type="button"
+                onClick={handleCreatecategory}
+              >
+                Save Category
+              </button>
+              <button
+                className="modal-cancel-btn"
+                type="button"
+                onClick={() => setShowCategoryModal(false)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
